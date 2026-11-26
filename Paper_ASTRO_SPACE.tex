@@ -1,0 +1,1559 @@
+% Adapted for Astrophysics and Space Science, 2026-10-16.
+% Springer Nature template, December 2024; sn-basic author-year submission format.
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+% Clean revision for submission.
+\newcommand{\rev}[1]{{\color{black}#1}}
+\raggedbottom
+\begin{document}
+\title[Extended electrostatic sources near Lagrange points]{From point electrostatic sources to extended electrostatic architectures near Lagrange points}
+% Aslanov's affiliation and contact details supplied by the author.
+% Vera Lopez: UPCT affiliation requested by the author; official department address.
+% Corresponding author confirmed by the user: Juan A. Vera.
+\author[1]{\fnm{Vladimir S.} \sur{Aslanov}}
+\author*[2]{\fnm{Juan A.} \sur{Vera}}
+\email{juanantonio.vera@upct.es}
+\affil[1]{\orgdiv{Professor, Department of Applied Mathematics 921},
+\orgname{Moscow Aviation Institute (National Research University)},
+\orgaddress{\street{4, Volokolamskoe Shosse, A-80, GSP-3},
+\city{Moscow}, \country{Russia}}.
+E-mail: \href{mailto:aslanov_vs@mail.ru}{aslanov\_vs@mail.ru};
+URL: \url{http://aslanov.ssau.ru/}}
+\affil[2]{\orgdiv{Associate Professor, Department of Applied Mathematics and Statistics},
+\orgname{Universidad Polit\'ecnica de Cartagena},
+\orgaddress{\street{Paseo Alfonso XIII, 52}, \postcode{30203},
+\city{Cartagena}, \country{Spain}}}
+
+
+\abstract{Electrostatic forces can modify the motion of a charged body near a collinear libration point in the circular restricted three-body problem (CRTBP). This study examines how two equal repulsive sources placed symmetrically about this point affect the number, spatial arrangement, and stability of equilibria. The local model combines a quadratic approximation of the gravitational field with the full unscreened electrostatic potential of the sources. After nondimensionalization and parameter reduction, the model depends on two parameters: the local gravitational curvature and the reduced charge strength. Explicit expressions describe the equilibrium branches along the three coordinate axes and identify the critical parameter values at which bifurcations occur.
+
+The analysis also examines how Debye screening changes the equilibrium configuration, bifurcations, and local dynamics, and how a small charge asymmetry displaces the central equilibrium from the midpoint. A numerical example in the Mars--Phobos system illustrates the relationship between stability and equilibrium separation. The critical Jacobi levels are computed, and conjectures concerning the model's nonlinear dynamics are discussed.
+
+\rev{A gravitational sensitivity study includes Mars's oblateness and the full exterior field of a homogeneous ellipsoidal Phobos. The reference equilibrium moves about 788 m towards Mars. Central spatial spectral-stability intervals remain after recentering the sources, but their locations and widths change.} These results provide a basis for further studies of local motion and controlled insertion. Nonlinear confinement and finite-conductor effects require further investigation, while asymptotic capture requires additional dissipative or feedback mechanisms.}
+\keywords{Restricted three-body problem, Electrostatic interaction, Artificial equilibria, Bifurcations, Spectral stability, Mars--Phobos}
+\maketitle
+\begin{figure*}[t]
+\centering
+\textbf{Graphical abstract}\par\medskip
+\includegraphics[width=0.88\textwidth]{GraphicalAbstract.pdf}
+\end{figure*}
+\section{Introduction}
+\label{sec:introduction}
+
+Keeping a small capsule near a collinear libration point is a possible
+task in a sample-return mission. However, these points are unstable in
+the circular restricted three-body problem (CRTBP): small disturbances
+can move the capsule away. Electrostatic forces offer a way to change
+its motion without mechanical contact. Schaub, Parker and King
+\citep{SchaubEtAl2004} discussed the opportunities and practical challenges
+of controlling close spacecraft formations through electric forces.
+Aslanov and Schaub \citep{AslanovSchaub2019} studied the use of an
+electrostatic pusher to reduce the rotation of a nearby body. These works
+provide a basis for considering electric forces in local spacecraft
+operations.
+
+\rev{Contactless sample handling provides a further motivation. Shibata,
+Bennett and Schaub \citep{Shibata2020} studied a hybrid magnetic/electrostatic
+sample-container retriever. Their architecture differs from the present
+configuration, but supports investigating externally generated electric
+forces for sample manipulation. Here the objective is to determine the
+resulting equilibrium and stability structure. We do not establish an
+advantage over direct propulsion in total mass, power, propellant or
+complexity. Such a comparison must include the supporting platform,
+station-keeping, structural loads and charge maintenance.}
+
+The broader idea of changing equilibrium positions through an applied
+force has also been studied in the three-body problem. McInnes and
+co-authors \citep{McInnesEtAl1994} examined solar sail parking in this
+setting. Bombardelli and Pel\'aez \citep{BombardelliPelaez2011} analysed
+the stability of artificial equilibria with minimum control acceleration.
+Aliasi, Mengali and Quarta \citep{AliasiEtAl2011} studied the positions
+and linear stability of equilibria for a general sail model. These
+studies show why both the form of the applied force and the stability
+of the resulting positions matter for mission design.
+
+More directly related to the present problem, Aslanov
+\citep{Aslanov2021Splitting} studied how an attractive electrostatic
+source splits a collinear libration point into additional equilibria.
+In a related mission study, he considered the delivery of a charged
+Phobos sample container to the vicinity of an orbiter
+\citep{Aslanov2021Phobos}. These studies connect local equilibrium
+changes with a possible sample-return operation. The additional
+equilibria can still be unstable. This raises a further question:
+how does the arrangement
+of the sources affect the positions and stability of the equilibria?
+
+\rev{The single attractive point source has a singular potential at the
+reference point, and the two nearby collinear equilibria identified by
+\citet{Aslanov2021Splitting} are unstable. The symmetric repulsive pair
+instead leaves a regular midpoint where forces cancel but force gradients
+remain. It therefore allows us to examine central spatial spectral
+stability as well as longitudinal, transverse and vertical branches.}
+
+This paper considers two equal repulsive sources placed at equal
+distances on opposite sides of a collinear libration point. The sources
+lie along the line joining the two primary bodies. Their electric forces
+cancel at the midpoint. Near this point, the electric force pushes the
+capsule back towards the midpoint along the source line, but away from
+this line in the perpendicular directions. Stability therefore depends
+on the combined effects of the electric field, gravity and rotation.
+The local model uses a quadratic approximation of the gravitational
+potential and the full unscreened electrostatic potential of both
+sources. After scaling, two parameters describe the model: the local
+gravitational curvature and the reduced charge strength.
+
+\rev{The sources can be interpreted as electrodes on deployable supports
+attached to a common platform. Their repulsion then produces structural
+loads, while position and attitude control maintain the prescribed geometry.
+The structure must leave the particle's region accessible. This is a
+physical interpretation, not a validated hardware design. Nonlinear
+trajectory-control methods near libration points provide a background for
+the separate station-keeping problem \citep{Luquette2001}. Particle
+stability under prescribed sources does not establish stability of the
+complete platform--electrode--particle system.}
+
+The analysis gives explicit positions for all equilibria of this unscreened local
+model. They lie at the centre or in pairs along three directions: the
+source line, the perpendicular direction in the orbital plane, and the
+direction normal to that plane. As the charge strength increases, the
+number of distinct equilibria changes from three to five, then to seven
+and back to five, away from the transition values. The transverse and
+vertical pairs appear at the centre, while the longitudinal pair later
+merges with it and disappears. These results describe how the electric
+field changes the local arrangement of possible resting positions.
+
+The central equilibrium supports bounded small oscillations in all three
+directions within a narrow range of charge strength in the linear model.
+The width of this range, measured in the reduced charge parameter, is
+independent of the gravitational curvature. A second range allows bounded
+linear motion in the orbital plane, but disturbances perpendicular to
+the plane grow. Thus, increasing the charge strength does not always
+improve stability. All secondary equilibria are unstable in space. The
+transverse pair has one growing direction, whereas the longitudinal pair
+has an additional vertical instability. These differences matter when
+considering possible approach and departure paths.
+
+Two changes to the ideal symmetric model are also examined. Debye screening
+reduces the range of the electric interaction. Seubert, Stiles and Schaub
+\citep{SeubertStilesSchaub2014} examined how plasma conditions affect
+electric force estimates for spacecraft in Earth orbit. Their work
+motivates checking the sensitivity to screening here, while the local
+conditions near Phobos require separate assessment. In the Mars--Phobos example,
+it can remove the transverse pair and destroy central linear stability,
+even when the longitudinal positions change only slightly. A modest
+increase in the charge product restores the transverse pair and central
+linear stability in the screened case studied here. The chosen screening
+length is illustrative and requires comparison with local plasma
+conditions. Separately, a small difference between the source charges
+shifts the central equilibrium along the source line. The analysis gives its
+leading displacement away from the transition where the longitudinal
+pair merges with the centre.
+
+Periodic orbits and the paths around them provide a further link to
+mission design. Conley \citep{Conley1968} studied low-energy transit
+orbits in the restricted three-body problem. Richardson
+\citep{Richardson1980} developed analytical approximations for periodic
+orbits near collinear points. Koon and co-authors \citep{KoonEtAl2001}
+used the paths that approach and leave such orbits to study low-energy
+transfers to the Moon. These works provide a framework for later
+transport studies in the present electrostatic model.
+
+The Mars--Phobos application connects the equilibrium results to physical distances.
+In the case with central spatial linear stability, the transverse points
+are about one metre from the midpoint. In the case with stronger charge,
+they are about six metres away, but the centre is vertically unstable.
+The critical Jacobi levels identify changes in the regions where the
+energy constraint permits motion. A small periodic
+orbit near a transverse equilibrium is also computed, together with a check
+of how nearby planar paths separate from it. These calculations describe local motion; a complete
+approach path still has to be found. Comparison with the full CRTBP
+gravitational field gives only small shifts of the secondary equilibria
+at the adopted scale. It leaves the central linear stability unchanged
+for the same symmetric, fixed sources.
+
+\rev{That comparison concerns Taylor truncation within the point-mass
+CRTBP. It does not assess nonspherical gravity. Section~\ref{sec:MP-shape}
+therefore includes Mars's $J_2$ and an ellipsoidal representation of Phobos.
+The corrected reference point and central stability thresholds change
+substantially in this illustrative shape model. The explicit branch
+formulas and the curvature-independent stability width stated above
+belong to the original point-mass local model.}
+
+These results can guide an initial mission geometry. A possible layout
+would place two charged units on opposite sides of the target point,
+with free space near their midpoint and along the intended approach path.
+The equilibrium positions can then be compared with the capsule size,
+electrodes, supporting structures and required clearance. For example,
+the transverse points in the lower-charge case lie inside the illustrative
+two-metre exclusion radius used here. The stronger-charge case puts all
+four secondary planar points outside that radius, but loses central
+vertical stability. If a solid spacecraft body occupies the midpoint,
+the central equilibrium is also inaccessible. Source spacing and charge
+must therefore be chosen together with the material layout. The present
+results provide an initial check of such choices; they do not yet validate
+an operational mission design.
+
+Several questions about nonlinear motion remain for a later theoretical
+study. Bounded linear oscillations do not prove that a capsule stays
+near the centre for a long time. Interactions between oscillations may
+change the motion when their frequencies become equal or are related by
+simple ratios. At the upper edge of the spatial stability range, two
+planar frequencies become equal. Further analysis must determine whether
+new periodic orbits appear there and whether they are stable. The
+simultaneous change in planar and vertical motion when the vertical pair
+appears also needs a separate spatial analysis. Other open questions
+include the effect of larger disturbances, the stability of periodic
+orbits outside the orbital plane, and the size of any region of bounded
+motion. The paths that approach and leave unstable equilibria and periodic
+orbits must be followed to test whether they connect useful mission
+locations without collisions. The earlier transport studies provide
+methods for this task, but the connections must be established for
+the electric field and geometry considered here.
+
+Physical extensions should include finite electrodes and the redistribution
+of charge on nearby conductors. Stevenson and Schaub
+\citep{StevensonSchaub2013} introduced the Multi-Sphere Method to estimate
+electric forces and torques for conducting bodies of different shapes.
+This provides one possible way to include the material geometry in a
+future model. Plasma conditions that vary in space and time should also
+be considered. The motion and attitude of the source spacecraft, and the
+control needed to maintain their positions, should also be included.
+Further work can examine unequal or differently arranged sources and
+continue the local orbits in the full gravitational field. Finally,
+placing a capsule near a selected orbit and making it settle there are
+different tasks. The fixed conservative field cannot make an open range of
+initial states converge to a stable resting point. Asymptotic capture
+therefore requires an additional dissipative or feedback mechanism.
+
+Section~\ref{sec:model} introduces the model, and
+Section~\ref{sec:equilibria} derives the equilibrium branches.
+Section~\ref{sec:stability} studies their linear stability.
+Section~\ref{sec:mars-phobos} presents the Mars--Phobos application,
+followed by the discussion and conclusions.
+
+% Sections II and III -- normal scientific English
+% Equations intentionally unnumbered.
+
+\section{Electrostatic model in the circular restricted three-body problem}
+\label{sec:model}
+
+This section introduces the local model used throughout the paper. It combines
+the circular restricted three-body problem (CR3BP) near an arbitrary
+collinear libration point with a symmetric two-source electrostatic
+configuration (Fig.~\ref{fig:two_source_geometry}). The resulting reduced model retains the local gravitational
+curvature while isolating the effect of the electrostatic strength.
+
+Consider two primaries of masses $m_1$ and $m_2$ moving on circular orbits
+about their centre of mass, and a third body of negligible mass. Let $a$ be
+the distance between the primaries and $n$ their orbital angular velocity. Define
+\[
+\mu=\frac{m_2}{m_1+m_2},
+\qquad
+0<\mu\leq\frac12.
+\]
+The standard CR3BP normalization uses $a$ as the unit of length,
+$m_1+m_2$ as the unit of mass, and $n^{-1}$ as the unit of time. In the
+barycentric rotating frame $(x,y,z)$, the primaries are located at
+\[
+P_1=(-\mu,0,0),
+\qquad
+P_2=(1-\mu,0,0),
+\]
+and the dimensionless effective potential is
+\[
+\Omega_0(x,y,z)
+=
+\frac12(x^2+y^2)
++\frac{1-\mu}{r_1}
++\frac{\mu}{r_2},
+\]
+where
+\[
+\begin{aligned}
+r_1^2&=(x+\mu)^2+y^2+z^2,\\
+r_2^2&=(x-1+\mu)^2+y^2+z^2.
+\end{aligned}
+\]
+The equations of motion are
+\[
+\begin{aligned}
+\ddot x-2\dot y&=(\Omega_0)_x,\\
+\ddot y+2\dot x&=(\Omega_0)_y,\\
+\ddot z&=(\Omega_0)_z.
+\end{aligned}
+\]
+
+Let
+\[
+L_i=(x_{L_i},0,0),
+\qquad i=1,2,3,
+\]
+be any of the three collinear libration points. The dimensionless distances
+from $L_i$ to the primaries are
+\[
+r_{1,L_i}=|x_{L_i}+\mu|,
+\qquad
+r_{2,L_i}=|x_{L_i}-1+\mu|,
+\]
+and the local gravitational curvature is defined by
+\[
+\boxed{
+c_i=
+\frac{1-\mu}{r_{1,L_i}^{3}}
++
+\frac{\mu}{r_{2,L_i}^{3}}
+}.
+\]
+The collinear CR3BP equations give $c_i>1$ for $i=1,2,3$. Thus, this
+inequality is a property of the underlying CR3BP and not an additional
+restriction of the electrostatic model.
+
+Let $2\ell$ be the dimensional separation between the electrostatic sources
+and define
+\[
+\epsilon=\frac{\ell}{a}.
+\]
+Using local coordinates scaled with $\ell$,
+\[
+x=x_{L_i}+\epsilon X,
+\qquad
+y=\epsilon Y,
+\qquad
+z=\epsilon Z.
+\]
+Since $L_i$ is an equilibrium, the linear term in the Taylor expansion
+vanishes. The Hessian of the CR3BP potential at a collinear point is
+\[
+D^2\Omega_0(L_i)
+=
+\begin{pmatrix}
+1+2c_i & 0 & 0\\
+0 & 1-c_i & 0\\
+0 & 0 & -c_i
+\end{pmatrix}.
+\]
+Hence,
+\[
+\Omega_0
+=
+\Omega_0(L_i)
++
+\epsilon^2\Omega_2(X,Y,Z)
++
+O(\epsilon^3),
+\]
+where
+\[
+\begin{aligned}
+\Omega_2(X,Y,Z)={}&\tfrac12(1+2c_i)X^2\\
+&+\tfrac12(1-c_i)Y^2-\tfrac12c_iZ^2.
+\end{aligned}
+\]
+This quadratic part defines the baseline local gravitational model;
+higher-order terms are examined in Section~\ref{sec:MP-cubic}.
+The source charges and positions are prescribed in the rotating frame.
+Sample back-reaction is neglected, and the Coulomb interaction is unscreened.
+
+\rev{External position and attitude control and mechanical support are
+assumed when interpreting the sources as supported electrodes. The model
+does not describe two freely moving charged spacecraft in uncontrolled
+equilibrium. A platform following a Lyapunov orbit would introduce source
+motion and a time-dependent field; its coupled orbital and attitude
+dynamics require a separate analysis.}
+
+\subsection{Electrostatic configuration and reduced model}
+
+Two equal electrostatic sources are placed symmetrically about $L_i$. This
+is the two-source configuration considered in this work for modifying the
+local effective potential while keeping the system autonomous and
+conservative.
+
+The dimensional distances from $L_i$ to the primaries are
+\[
+R_{1,L_i}=a\,r_{1,L_i},
+\qquad
+R_{2,L_i}=a\,r_{2,L_i}.
+\]
+The parameter
+\[
+\varepsilon_i=
+\frac{\ell}{\min\{R_{1,L_i},R_{2,L_i}\}}
+\]
+measures the source half-separation relative to the distance from $L_i$ to the
+nearest primary. The local approximation requires
+\[
+\boxed{
+\varepsilon_i\|(X,Y,Z)\|\ll1.
+}
+\]
+
+In coordinates scaled with $\ell$, the sources are located at
+\[
+\mathbf r_-=(-1,0,0),
+\qquad
+\mathbf r_+=(1,0,0),
+\]
+and the reduced distances from the particle to the sources are
+\[
+\rho_\pm=\sqrt{(X\mp1)^2+Y^2+Z^2}.
+\]
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Fig1_geometry.pdf}
+\caption{Local geometry of the symmetric two-source electrostatic
+configuration around the reference collinear point $L_i$. Positions and
+distances are expressed in units of the half-separation $\ell$}
+\label{fig:two_source_geometry}
+\end{figure}
+
+With $\ell$ as the local unit of length and $n^{-1}$ as the unit of time, the
+natural acceleration scale is $n^2\ell$. The electrostatic contribution is
+described by the dimensionless parameter
+\[
+\boxed{
+\kappa=
+\frac{1}{4\pi\varepsilon_0}
+\frac{qQ}{mn^2\ell^3}
+},
+\]
+where $m$ and $q$ are the mass and charge of the test particle, respectively,
+and $Q$ is the charge of each source. With the adopted sign convention,
+$\kappa>0$ corresponds to a repulsive interaction.
+
+After division by $n^2\ell$, the gravitational part retains the coefficients
+defined by $c_i$. The reduced local effective potential is therefore
+\[
+\begin{aligned}
+\Omega(X,Y,Z;c_i,\kappa)={}&\Omega_2(X,Y,Z)\\
+&-\kappa\left(\frac1{\rho_-}+\frac1{\rho_+}\right).
+\end{aligned}
+\]
+The local equations of motion are
+\[
+\begin{aligned}
+X''-2Y'&=\Omega_X,\\
+Y''+2X'&=\Omega_Y,\\
+Z''&=\Omega_Z.
+\end{aligned}
+\]
+where primes denote derivatives with respect to the dimensionless time $nt$.
+
+The system is autonomous. With
+\[
+p_X=X'-Y,
+\qquad
+p_Y=Y'+X,
+\qquad
+p_Z=Z',
+\]
+the Hamiltonian is
+\[
+\begin{aligned}
+H={}&\tfrac12(p_X^2+p_Y^2+p_Z^2)+Yp_X-Xp_Y\\
+&+\tfrac12(X^2+Y^2)-\Omega.
+\end{aligned}
+\]
+and the Jacobi integral is
+\[
+\boxed{
+\mathcal C_\ell=
+2\Omega-(X'^2+Y'^2+Z'^2),
+\qquad
+\mathcal C_\ell=-2H.
+}
+\]
+
+For a fixed collinear point $L_i$, the index $i$ is omitted below,
+so that $c=c_i$. The reduced model is therefore considered for
+\[
+c>1,
+\qquad
+\kappa>0.
+\]
+
+
+\begingroup\color{black}
+\subsection{Quasistatic electromagnetic approximation}
+Fixed sources in the rotating frame undergo accelerated motion in an
+inertial frame. Coulomb forces are a nonrelativistic, quasistatic
+approximation. With $n\simeq2.27954\times10^{-4}\,\mathrm{s}^{-1}$ and
+$L=2\ell=24.487$ m in the example below,
+$L/c_{\rm light}\simeq8.17\times10^{-8}$ s and
+$nL/c_{\rm light}\simeq1.86\times10^{-11}$. This assumes slowly varying
+charges, not rapid charging transients. The orbital speed in the inertial
+frame of the idealized binary is about $2.13$ km s$^{-1}$, giving a mutual
+magnetic-force scale $F_B/F_C\sim v^2/c_{\rm light}^2\simeq5.1\times10^{-11}$.
+Here $F_C$ is an individual source contribution, not the cancelling net
+force at the midpoint. With orbital acceleration $a_{\rm orb}\simeq0.49$
+m s$^{-2}$, the acceleration-field scale is
+$a_{\rm orb}L/c_{\rm light}^2\simeq1.3\times10^{-16}$.
+
+For the illustrative charge $Q\simeq6.68\times10^{-7}$ C, the Larmor
+formula \citep{FitzpatrickLarmor} gives
+\[
+P_{\rm rad}=\frac{Q^2a_{\rm orb}^2}{6\pi\varepsilon_0c_{\rm light}^3}
+\simeq2.3\times10^{-29}\ \mathrm W.
+\]
+This estimates single-charge radiation, not coherent assembly radiation.
+For sample mass 10 kg and charge $q\simeq3.34\times10^{-7}$ C,
+$\tau_q=q^2/(6\pi\varepsilon_0m c_{\rm light}^3)\simeq2.5\times10^{-30}$ s,
+so $n\tau_q\simeq5.6\times10^{-34}$. These scales justify neglecting the
+mutual moving-charge corrections considered here. They do not assess
+ambient magnetic fields, plasma screening, finite conductors or charging
+currents, nor imply uniform relative accuracy at force cancellation or
+degenerate thresholds.
+\endgroup
+
+\section{Equilibria and bifurcations}
+\label{sec:equilibria}
+
+The number and location of the equilibria determine the basic geometry of the
+electrostatic configuration. The following analysis describes their dependence on the reduced
+electrostatic strength $\kappa$ and identifies the critical values at which
+branches appear or disappear.
+
+For $c>1$ and $\kappa>0$, define
+\[
+S=\rho_-^{-3}+\rho_+^{-3},
+\qquad
+D=\rho_-^{-3}-\rho_+^{-3}.
+\]
+The equilibrium condition $\nabla\Omega=0$ can be written as
+\[
+\begin{aligned}
+(1+2c+\kappa S)X+\kappa D&=0,\\
+Y(1-c+\kappa S)&=0,\\
+Z(-c+\kappa S)&=0.
+\end{aligned}
+\]
+The last two equations show that $Y$ and $Z$ cannot both be nonzero.
+To exclude the remaining non-axial possibilities, take $X>0$ by symmetry
+and write $b=c-1$ if $Y\ne0$, or $b=c$ if $Z\ne0$. Then
+$\kappa S=b$ and the longitudinal equation requires
+$-D/S=\gamma X$, where $\gamma=(1+2c+b)/b>3$.
+Since $|D|<S$, necessarily $0<X<1/\gamma<1$. For fixed $X$, the
+ratio $-D/S$ decreases with the squared transverse distance, so
+\[
+\frac{-D}{S}\leq
+\frac{X(3+X^2)}{1+3X^2}<3X<\gamma X,
+\]
+a contradiction. Thus, all regular equilibria of the unscreened model
+lie on the three coordinate axes.
+
+\subsection{Equilibrium branches}
+
+The central equilibrium
+\[
+C=(0,0,0)
+\]
+exists for all values of $\kappa$. The longitudinal branches are
+\[
+X^\pm=(\pm X_s,0,0),
+\qquad
+X_s^2=
+1-2\sqrt{\frac{\kappa}{1+2c}},
+\]
+and exist for
+\[
+0<\kappa<\frac{1+2c}{4}.
+\]
+
+The transverse branches are
+\[
+Y^\pm=(0,\pm Y_s,0),
+\qquad
+Y_s^2=
+\left(\frac{2\kappa}{c-1}\right)^{2/3}-1,
+\]
+and exist for
+\[
+\kappa>\frac{c-1}{2}.
+\]
+
+The vertical branches are
+\[
+Z^\pm=(0,0,\pm Z_s),
+\qquad
+Z_s^2=
+\left(\frac{2\kappa}{c}\right)^{2/3}-1,
+\]
+and exist for
+\[
+\kappa>\frac c2.
+\]
+
+Therefore, the symmetric configuration has only the branches
+\[
+\boxed{
+C,\qquad X^\pm,\qquad Y^\pm,\qquad Z^\pm.
+}
+\]
+No additional regular equilibria with two or three nonzero coordinates are
+found.
+
+\subsection{Number of equilibria and critical values}
+
+Changes in the equilibrium configuration occur at
+\[
+\kappa_1=\frac{c-1}{2},
+\qquad
+\kappa_2=\frac c2,
+\qquad
+\kappa_3=\frac{1+2c}{4},
+\]
+with
+\[
+\kappa_1<\kappa_2<\kappa_3.
+\]
+Away from these critical values, the number of equilibria is
+\begin{center}
+\begin{tabular}{c|c|c}
+\hline
+Interval & Equilibria & Number\\
+\hline
+$0<\kappa<\kappa_1$ & $C,X^\pm$ & $3$\\
+$\kappa_1<\kappa<\kappa_2$ & $C,X^\pm,Y^\pm$ & $5$\\
+$\kappa_2<\kappa<\kappa_3$ & $C,X^\pm,Y^\pm,Z^\pm$ & $7$\\
+$\kappa>\kappa_3$ & $C,Y^\pm,Z^\pm$ & $5$\\
+\hline
+\end{tabular}
+\end{center}
+
+As $\kappa$ increases, the equilibrium configuration follows the sequence
+\[
+\boxed{
+3\longrightarrow5\longrightarrow7\longrightarrow5.
+}
+\]
+At $\kappa_1$, the transverse pair $Y^\pm$ appears. At $\kappa_2$, the
+vertical pair $Z^\pm$ appears. Finally, at $\kappa_3$, the longitudinal
+branches $X^\pm$ merge with the central equilibrium and disappear.
+
+\section{Linear stability and local phase-space structure}
+\label{sec:stability}
+
+This section examines the linear stability of the unscreened equilibrium branches for
+$c>1$ and $\kappa>0$. At these points, the Hessian is diagonal. The horizontal
+characteristic equation is
+\[
+\lambda^4+(4-\Omega_{XX}-\Omega_{YY})\lambda^2
++\Omega_{XX}\Omega_{YY}=0,
+\]
+and the vertical eigenvalues satisfy $\lambda_z^2=\Omega_{ZZ}$.
+All derivatives are evaluated at the equilibrium.
+
+\subsection{Central equilibrium}
+
+At $C=(0,0,0)$, define $s=c-2\kappa$. The curvatures are
+\[
+A=1+2s,\qquad B=1-s,\qquad D=-s.
+\]
+The horizontal characteristic equation becomes
+\begin{equation}
+\lambda^4+(2-s)\lambda^2+(1+2s)(1-s)=0.
+\label{eq:central-characteristic}
+\end{equation}
+Its discriminant in $u=\lambda^2$ is
+\begin{equation}
+\Delta_u=s(9s-8).
+\label{eq:central-discriminant}
+\end{equation}
+Two distinct nonzero imaginary pairs require
+$2-s>0$, $(1+2s)(1-s)>0$ and $\Delta_u>0$. Thus,
+\[
+-\frac12<s<0\qquad\text{or}\qquad\frac89<s<1.
+\]
+The two open planar stability windows are therefore
+\begin{equation}
+\frac{c-1}{2}<\kappa<\frac{c-\frac89}{2},
+\label{eq:lower-planar-window}
+\end{equation}
+and
+\begin{equation}
+\frac c2<\kappa<\frac{c+\frac12}{2}.
+\label{eq:upper-planar-window}
+\end{equation}
+The vertical equation is $\ddot\zeta=-s\zeta$. Hence, only the first
+window also has an oscillatory vertical mode.
+
+\noindent\textbf{Proposition.}
+The central equilibrium has three distinct nonzero imaginary eigenvalue
+pairs and bounded linearised motion if and only if
+\begin{equation}
+\boxed{\frac{c-1}{2}<\kappa<\frac{c-\frac89}{2}}.
+\label{eq:spatial-stability-window}
+\end{equation}
+This interval has width $\Delta\kappa=1/18$, independent of $c$.
+
+Figure~\ref{fig:central-stability-map} compares the two planar windows.
+Only the lower band also supports vertical oscillations. Increasing the
+electric strength beyond this band does not preserve spatial stability,
+even when planar stability is recovered in the upper band. The bands
+refer to the central equilibrium; they do not describe the stability
+of the secondary branches. Their boundary values are excluded.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{StabilityMap.pdf}
+\caption{Spectral stability of the central equilibrium in the unscreened
+model. The narrow lower band, $(c-1)/2<\kappa<(c-8/9)/2$, gives bounded
+linearised motion in all three spatial directions. The upper band,
+$c/2<\kappa<(c+1/2)/2$, has bounded planar motion but an
+unstable vertical mode. Outside these open bands, the central equilibrium
+does not have bounded linearised motion in the plane. The dotted line
+marks the Mars--Phobos curvature used in Section~\ref{sec:mars-phobos}.
+Panel (b) enlarges the boxed region in panel (a), showing the spatial
+window of width $1/18$ and the example $\kappa=1.52$.
+No nonlinear confinement is implied by the shaded bands.}
+\label{fig:central-stability-map}
+\end{figure*}
+
+The squared frequencies are
+\begin{align}
+\omega_{1,2}^2&=\frac{2-s\pm\sqrt{s(9s-8)}}{2},
+\label{eq:central-planar-frequencies}\\
+\omega_z^2&=s.
+\label{eq:central-vertical-frequency}
+\end{align}
+In $8/9<s<1$, the vertical frequency differs from both horizontal
+frequencies: substitution of $\lambda^2=-s$ into
+Eq.~\eqref{eq:central-characteristic} gives $1-s\ne0$.
+These linear results do not prove nonlinear stability.
+
+\subsection{Critical transitions}
+
+The four thresholds are
+\[
+\begin{aligned}
+\kappa_1&=\frac{c-1}{2}, &\kappa_R&=\frac{c-\frac89}{2},\\
+\kappa_2&=\frac c2, &\kappa_3&=\frac{1+2c}{4},
+\end{aligned}
+\]
+with $\kappa_1<\kappa_R<\kappa_2<\kappa_3$.
+
+At $\kappa_1$, $B=0$. A zero eigenvalue pair occurs and the branches
+$Y^\pm$ emerge from $C$. The spatial stability window starts above
+this threshold.
+
+At $\kappa_R$, the two horizontal frequencies coincide at
+$\omega=\sqrt{5}/3$. Each eigenvalue $\pm i\omega$ has algebraic
+multiplicity two and geometric multiplicity one. The $1{:}1$ frequency
+resonance is therefore non-semisimple, and the linearised solutions
+include secular terms. For $\kappa_R<\kappa<\kappa_2$, the horizontal
+spectrum is a complex quartet. This collision is the spectral setting
+for a possible Hamiltonian--Hopf bifurcation. Its nonlinear behaviour
+and any bifurcating periodic orbits require a resonant normal-form analysis.
+
+At $\kappa_2$, the horizontal eigenvalues $\pm i$ are again double and
+non-semisimple. The vertical eigenvalue pair is zero. The branches
+$Z^\pm$ emerge, and $C$ becomes vertically unstable. This simultaneous
+degeneracy requires a separate analysis in the spatial problem.
+
+At $\kappa_3$, $A=0$. A zero eigenvalue pair occurs and $X^\pm$ merge
+with $C$. The zero pairs at $\kappa_1$ and $\kappa_3$ are also
+non-semisimple. Thus, the endpoints are excluded when bounded
+linearised motion is required.
+
+The equilibrium sequence is $3\to5\to7\to5$, as shown in the previous
+section. The second planar stability window is exactly the interval
+$\kappa_2<\kappa<\kappa_3$, where all seven equilibria exist.
+The central equilibrium remains vertically unstable there.
+
+\subsection{Secondary equilibria}
+
+The \emph{saddle index} denotes the number of real eigenvalue pairs.
+Hyperbolic directions give local stable and unstable manifolds; they
+do not by themselves prove global transport.
+
+\subsubsection{Transverse branches \texorpdfstring{$Y^\pm$}{Y+ and Y-}}
+
+The planar spectrum contains one real pair and one imaginary pair.
+Since
+\[
+\Omega_{ZZ}(Y^\pm)=-1,
+\]
+the spatial spectrum is
+\[
+\pm\lambda,\qquad\pm i\omega,\qquad\pm i,
+\qquad \lambda,\omega>0.
+\]
+Thus, $Y^\pm$ are saddle--centre--centre equilibria of index one,
+with one stable and one unstable direction.
+
+\subsubsection{Longitudinal branches \texorpdfstring{$X^\pm$}{X+ and X-}}
+
+The planar spectrum is also of saddle--centre type. However,
+\[
+\Omega_{ZZ}(X^\pm)
+=\frac{1+(3+8c)X_s^2}{2(1-X_s^2)}>0.
+\]
+The vertical mode adds a real pair
+$\lambda_z=\pm\sqrt{\Omega_{ZZ}(X^\pm)}$.
+Hence, $X^\pm$ are saddle--saddle--centre equilibria of index two.
+Their spatial dynamics differs from that of $Y^\pm$.
+
+\subsubsection{Vertical branches \texorpdfstring{$Z^\pm$}{Z+ and Z-}}
+
+For $\kappa>c/2$, set
+\[
+q_Z=1+Z_s^2=\left(\frac{2\kappa}{c}\right)^{2/3}>1.
+\]
+The curvatures at $Z^\pm$ are
+\[
+\begin{aligned}
+A_Z&=1+3c-\frac{3c}{q_Z}, &\Omega_{YY}&=1,\\
+\Omega_{ZZ}&=-3c\frac{q_Z-1}{q_Z}<0.
+\end{aligned}
+\]
+The vertical mode is oscillatory. The horizontal equation is
+\begin{equation}
+\lambda^4+(3-A_Z)\lambda^2+A_Z=0,
+\label{eq:vertical-branch-characteristic}
+\end{equation}
+with discriminant
+\[
+\Delta_Z=(A_Z-1)(A_Z-9).
+\]
+Since $A_Z>1$, these branches are always unstable. For $1<A_Z<9$,
+the horizontal spectrum is a complex quartet. For $A_Z>9$, it has
+two real pairs, giving saddle--saddle--centre equilibria of index two.
+
+If $c>8/3$, the transition occurs at
+\begin{equation}
+\boxed{\kappa_Z=\frac c2
+\left(\frac{3c}{3c-8}\right)^{3/2}}.
+\label{eq:kappa-Z}
+\end{equation}
+At $\kappa_Z$, $A_Z=9$ and the horizontal eigenvalues are the repeated
+real values $\pm\sqrt{3}$; the equilibria remain unstable.
+Also, $\kappa_Z>\kappa_3$, so this transition occurs after $X^\pm$
+have disappeared. If $1<c\leq8/3$, the complex quartet persists for
+every finite $\kappa>c/2$.
+
+\subsection{Dynamical implications}
+
+Only $C$ has an open interval of spatial spectral stability.
+All secondary equilibria are unstable. The branches $Y^\pm$ have
+one real pair, whereas $X^\pm$ have an additional vertical instability.
+Their possible role in transport must be tested through invariant
+manifolds and the global dynamics. Linear stability alone does not
+establish confinement near $C$ or access to its neighbourhood.
+
+\section{Application to the Mars--Phobos system}
+\label{sec:mars-phobos}
+
+The local model is applied to the Mars--Phobos $L_1$ point. This example
+illustrates the equilibrium geometry and stability conditions of the
+previous sections.
+
+\subsection{Parameters and stability windows}
+
+The reference mass ratio and collinear coordinate are those adopted in the
+numerical study, based on Mars--Phobos data
+\citep{KonoplivEtAl2006,AndertEtAl2010}:
+\[
+\begin{aligned}
+\mu&=1.661030656052\times10^{-8},\\
+x_{L_1}&=0.998231928259.
+\end{aligned}
+\]
+The local curvature is
+\begin{equation}
+c=4.010639624.
+\label{eq:MP-curvature}
+\end{equation}
+The spatial stability window of Section~\ref{sec:stability} is then
+\begin{equation}
+1.505319812<\kappa<1.560875368.
+\label{eq:MP-spatial-window}
+\end{equation}
+The second planar window is
+\begin{equation}
+2.005319812<\kappa<2.255319812.
+\label{eq:MP-upper-window}
+\end{equation}
+Its central equilibrium is vertically unstable. The displayed endpoints
+are rounded; the exact bounds are those derived in Section~\ref{sec:stability}.
+
+\subsection{Two representative regimes}
+
+The comparison uses $\kappa=1.52$ in the spatial window and $\kappa=2.1$ in
+the upper planar window. Table~\ref{tab:MP-regimes} gives the positive
+branch coordinates in units of the source half-separation $\ell$.
+
+\begin{table}[htbp]
+\centering
+\caption{Equilibria and central spectral stability for two parameter values.
+The negative branches follow by reflection.}
+\label{tab:MP-regimes}
+\begin{tabular}{lcc}
+\toprule
+Quantity & $\kappa=1.52$ & $\kappa=2.1$\\
+\midrule
+$X_s$ & $0.423140725$ & $0.187211887$\\
+$Y_s$ & $0.080566423$ & $0.498512539$\\
+$Z_s$ & --- & $0.176730607$\\
+Number of equilibria & 5 & 7\\
+Planar stability of $C$ & stable & stable\\
+Vertical stability of $C$ & stable & unstable\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The lower-window case has spatial spectral stability, but $Y^\pm$
+lie close to the centre. The upper-window case gives greater transverse
+separation. However, its central vertical curvature is
+\[
+D=-c+2\kappa=0.189360376>0.
+\]
+It also contains $Z^\pm$. Thus, the five planar equilibria do not
+describe the full spatial configuration.
+
+\subsection{Dimensional scale and clearance}
+
+To retain the scale of the extended study, take
+$\ell=12.2435\,\mathrm{m}$. The distances from the centre are then
+\[
+\begin{array}{c|cc}
+\kappa & d_X=\ell X_s & d_Y=\ell Y_s\\
+\hline
+1.52 & 5.181\,\mathrm{m} & 0.986\,\mathrm{m}\\
+2.1  & 2.292\,\mathrm{m} & 6.104\,\mathrm{m}
+\end{array}
+\]
+For a central exclusion radius $R_{\rm safe}=2\,\mathrm{m}$, only
+$X^\pm$ lie outside the excluded region in the lower-window case.
+All four planar secondary points lie outside it for $\kappa=2.1$.
+Their clearance does not imply that complete approach trajectories
+avoid the spacecraft, electrodes or supports. A solid central ball
+also excludes $C$; access to its neighbourhood requires a different
+material layout.
+
+An illustrative charge scale follows from the isolated-sphere relation
+$Q\simeq4\pi\varepsilon_0RV$. Let the source and sample radii be
+$R_O=1\,\mathrm{m}$ and $R_C=0.5\,\mathrm{m}$, with sample mass
+$m=10\,\mathrm{kg}$. For voltages of the same sign,
+\begin{equation}
+\kappa\simeq
+\frac{4\pi\varepsilon_0R_OR_C|V_OV_C|}{mn^2\ell^3}.
+\label{eq:MP-charge-scale}
+\end{equation}
+With $|V_O|=|V_C|=6\,\mathrm{kV}$, the adopted scale at $\kappa=2.1$
+implies $n\simeq2.27954\times10^{-4}\,\mathrm{s}^{-1}$.
+This reproduces the illustrative scaling of the extended study; it is
+not an independent estimate of the orbital mean motion. At fixed
+$\ell$, the lower-window case requires a smaller charge product.
+These values do not establish hardware feasibility. Mutual capacitance
+requires separate assessment. Section~\ref{sec:MP-screening} examines
+plasma screening at fixed prescribed charges.
+
+\subsection{Critical levels and local spectra}
+
+The original numerical calculation used the total separation
+$L=2\ell$ as its length unit. To compare its results with the present
+model, define
+\[
+u=X/2,\qquad v=Y/2,\qquad \Sigma=\kappa/8.
+\]
+In the plane $Z=0$, the corresponding potential is
+\begin{equation}
+\begin{split}
+W(u,v)={}&\tfrac12[(1+2c)u^2+(1-c)v^2]\\
+&-\frac{\Sigma}{\sqrt{(u+1/2)^2+v^2}}\\
+&-\frac{\Sigma}{\sqrt{(u-1/2)^2+v^2}}.
+\end{split}
+\label{eq:MP-total-potential}
+\end{equation}
+Thus, $\Omega(2u,2v,0)=4W(u,v)$ and
+\begin{equation}
+\mathcal C_L=2W-u'^2-v'^2,\qquad
+\mathcal C_\ell=4\mathcal C_L.
+\label{eq:MP-Jacobi-map}
+\end{equation}
+Time remains scaled by $n^{-1}$.
+
+For $\kappa=2.1$, or $\Sigma=0.2625$, the critical values in
+total-separation units are
+\begin{equation}
+\begin{aligned}
+\mathcal C_{L,C}&=-2.100000000,\\
+\mathcal C_{L,X}&=-2.097229604,\\
+\mathcal C_{L,Y}&=-2.066461081.
+\end{aligned}
+\label{eq:MP-critical-levels}
+\end{equation}
+The planar spectra are
+\[
+\begin{array}{c|cc}
+ & \text{Real pair} & \text{Imaginary pair}\\
+\hline
+X^\pm & \pm0.852954 & \pm1.970497\,i\\
+Y^\pm & \pm1.574536 & \pm1.865251\,i
+\end{array}
+\]
+Both branches have saddle--centre structure in the plane. Their spatial
+types remain different, as shown in Section~\ref{sec:stability}.
+The critical Jacobi levels describe changes in the planar allowed set
+$2W-\mathcal C_L\geq0$. They are not control costs or evidence of
+long-term confinement.
+
+Figure~\ref{fig:MP-hill-regions} gives a geometric interpretation of
+these levels for the unscreened model. The white area satisfies
+$2W-\mathcal C_L\geq0$, so the energy condition permits motion there.
+The grey area is forbidden because it would require a negative squared
+speed. As $\mathcal C_L$ increases above $\mathcal C_{L,C}$, a forbidden
+region appears around the centre. At $\mathcal C_{L,X}$, it joins the
+forbidden regions around the sources. The next transition, at
+$\mathcal C_{L,Y}$, joins this region to the upper and lower forbidden
+areas. Thus, the sequence shows changes in the available passages,
+rather than a closed region that traps the capsule near $C$.
+
+These are planar cuts of an energy constraint. They do not establish
+which passages a trajectory will follow, or whether a spatial path
+can leave the plane. The central exclusion radius discussed above is
+a separate geometric restriction and is not included in this shading.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig06_hill_regions.pdf}
+\caption{Planar Hill regions for the unscreened Mars--Phobos example
+with $c=4.010639624$ and $\kappa=2.1$ ($\Sigma=0.2625$).
+Coordinates use the total source separation $L=2\ell$.
+In the panel headings, $\mathcal C$ denotes $\mathcal C_L$, and the
+subscripts $C$, $X$ and $Y$ denote its critical equilibrium values.
+White is energetically allowed, grey is forbidden, and black curves
+are zero-velocity boundaries. Orange circles mark the point sources;
+the blue point marks $C$, and red crosses mark $X^\pm$ and $Y^\pm$.
+The blue marker identifies the centre and does not indicate spatial
+stability: this example has an unstable vertical mode.
+Electrode sizes and the central physical exclusion region are not shown.}
+\label{fig:MP-hill-regions}
+\end{figure*}
+
+\subsection{A local periodic orbit}
+
+A small planar Lyapunov orbit near $Y^+$ gives a numerical check of
+the local dynamics. In total-separation units, symmetry shooting fixes
+$v_0=Y_s/2-10^{-3}$ and solves $u(T/2)=v'(T/2)=0$. The corrected
+initial state and period are
+\begin{align*}
+u_0&=v'_0=0,\\
+v_0&\simeq0.248256269632644,\\
+u'_0&\simeq-0.000840292164379,\\
+T&\simeq3.368555157541,\\
+\mathcal C_L&\simeq-2.066463580254.
+\end{align*}
+The hyperbolic Floquet multipliers of the planar variational system are
+\[
+\rho_u\simeq201.111234491,\qquad
+\rho_s\simeq0.004972372640,
+\]
+with the other two planar multipliers close to unity. The vertical
+Floquet pair is not computed here. Using the archived
+full-precision state, DOP853 with relative and absolute tolerances
+$2.3\times10^{-14}$ and $10^{-15}$ gives a closure error of
+$9.1\times10^{-15}$. A separate 40-digit Wolfram integration supports
+the orbit and its hyperbolic multipliers. Rounded initial data need
+not reproduce the same closure error.
+
+The displacement used in shooting is about $2.45\,\mathrm{cm}$ and
+the period is about $4.105\,\mathrm{h}$ under the illustrative scaling.
+This orbit confirms a local periodic solution. It does not establish
+global transport, spatial confinement or controlled capture.
+
+\subsection{Influence of higher-order gravitational terms}
+\label{sec:MP-cubic}
+
+The local gravitational approximation is tested by retaining the third- and
+fourth-order terms of the CR3BP potential. These add quadratic and cubic terms to the equations
+of motion; the electrostatic potential is kept unchanged. Let
+$d_j=x_{L_i}-x_j$ be the signed distance from the reference point to
+primary $j$, in units of $a$, and let $m_1^*=1-\mu$, $m_2^*=\mu$.
+The third-order local potential is
+\begin{equation}
+\begin{aligned}
+\Omega^{(3)}&=\Omega+\beta\left[X^3-\tfrac32X(Y^2+Z^2)\right],\\
+\beta&=-\frac{\ell}{a}\sum_{j=1}^2
+\frac{m_j^*\operatorname{sgn}(d_j)}{|d_j|^4}.
+\end{aligned}
+\label{eq:MP-cubic-potential}
+\end{equation}
+Writing $R_\perp^2=Y^2+Z^2$, the fourth-order approximation is
+\begin{equation}
+\begin{aligned}
+\Omega^{(4)}&=\Omega^{(3)}+\gamma\left[X^4-3X^2R_\perp^2
++\tfrac38R_\perp^4\right],\\
+\gamma&=\left(\frac{\ell}{a}\right)^2
+\sum_{j=1}^2\frac{m_j^*}{|d_j|^5}.
+\end{aligned}
+\label{eq:MP-quartic-potential}
+\end{equation}
+Here $\Omega$ is the quadratic-gravity, two-source potential. At $L_1$,
+$d_1>0$ and $d_2<0$. The illustrative circular separation
+$a=9378\,\mathrm{km}$ \citep{NASAMarsFactSheet} gives
+$\beta=0.00221785119$, $\gamma=1.63866359\times10^{-6}$
+and $\ell/R_{2,L_1}=7.3841\times10^{-4}$.
+For this comparison, $x_{L_1}$ and $c$ are recomputed from the adopted
+mass ratio at high precision, avoiding a residual force from rounded
+coordinates.
+
+Both added terms have zero gradient and zero Hessian at the origin.
+Consequently, $C$ remains an equilibrium and its linear spectrum is
+unchanged. This also holds for the full CR3BP gravitational potential
+with the same symmetric, prescribed electric sources. Thus, the central
+spectral stability intervals do not arise from discarding these
+terms. They do affect the nonlinear equations near $C$, so this
+statement concerns linear stability, not nonlinear confinement.
+
+Away from the centre, the cubic term breaks reflection symmetry in $X$.
+The longitudinal points are no longer equally spaced about $C$, and the
+transverse and vertical branches acquire a small longitudinal displacement.
+For example, at $\kappa=1.52$ without screening, the longitudinal
+coordinates become $-5.178870$ and $5.182577\,\mathrm{m}$.
+The transverse pair shifts by $0.08645\,\mathrm{mm}$ in the positive
+longitudinal direction. Reflections in $Y$ and $Z$ are preserved.
+
+Table~\ref{tab:MP-cubic} compares the continued equilibria with those
+of the full gravitational potential. It also includes the screened
+cases defined in Section~\ref{sec:MP-screening}. The largest cubic
+displacement is about $2.18\,\mathrm{mm}$, while the largest difference
+between cubic and full-gravity positions is about $2.07\,\mu\mathrm{m}$.
+Including the fourth-order term reduces the largest position error to
+$0.358\,\mathrm{nm}$. This is a truncation error within the same idealised
+model, not an estimate of physical positioning accuracy.
+All continued equilibria retain their spectral type in these cases.
+This supports the local approximation at the adopted scale, away from
+degenerate thresholds. It does not prove that the truncated and full
+models have identical global equilibrium sets or trajectories.
+
+\begin{table}[htbp]
+\centering
+\caption{Maximum equilibrium position errors relative to the full CR3BP
+gravitational model, with the same electric field.
+$\Delta_{F,3}$ and $\Delta_{F,4}$ compare full-gravity positions with
+the third- and fourth-order approximations, respectively.
+Maxima are over the continued branches in each case.}
+\label{tab:MP-cubic}
+\begin{tabular}{cccc}
+\toprule
+$\kappa$ & $\lambda_D$ (m) & $\Delta_{F,3}$ ($\mu$m) & $\Delta_{F,4}$ (nm)\\
+\midrule
+1.52 & $\infty$ & 0.773 & 0.302\\
+2.10 & $\infty$ & 2.074 & 0.358\\
+1.52 & 45 & 0.773 & 0.302\\
+1.60 & 45 & 0.744 & 0.274\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% Integrated in Section V; expanded into the single-file submission by build_nody.py.
+\subsection{Effect of screening on the Mars--Phobos equilibrium geometry}
+\label{sec:MP-screening}
+
+This subsection examines how plasma screening changes the equilibrium geometry near
+the Mars--Phobos $L_1$ point. The illustrative screening length
+$\lambda_D=45\,\mathrm{m}$ follows
+Aslanov \citep{Aslanov2021Splitting}, who adopted it without a measured value at $L_1$.
+The model retains the two repulsive sources and uses a smooth Debye--H\"uckel
+potential. This is a sensitivity model: an effective screening length
+requires calibration to the plasma and charging regime
+\citep{SeubertStilesSchaub2014}.
+
+With fixed charges and a uniform screening length, the effective potential is
+\begin{equation}
+\begin{split}
+\Omega_D={}&\tfrac12[(1+2c)X^2+(1-c)Y^2-cZ^2]\\
+&-\kappa\sum_{\sigma=\pm}\frac{e^{-\delta_D\rho_\sigma}}{\rho_\sigma},
+\qquad \delta_D=\frac{\ell}{\lambda_D}.
+\end{split}
+\label{eq:MP-screened-potential}
+\end{equation}
+Here $\rho_\pm^2=(X\mp1)^2+Y^2+Z^2$.
+For $c=4.010639624$, $\ell=12.2435\,\mathrm{m}$ and
+$\lambda_D=45\,\mathrm{m}$, the screening parameter is $\delta_D=0.272078$.
+The positive longitudinal and transverse coordinates are computed from
+\begin{equation}
+\begin{aligned}
+(1+2c)X+\kappa[H_D(1+X)-H_D(1-X)]&=0,\\
+2\kappa G_D\!\left(\sqrt{1+Y^2}\right)&=c-1,
+\end{aligned}
+\label{eq:MP-screened-branches}
+\end{equation}
+where $G_D(r)=e^{-\delta_Dr}(1+\delta_Dr)/r^3$ and
+$H_D(r)=rG_D(r)$, with $0<X<1$ and $Y>0$.
+The central point remains fixed by symmetry.
+
+\begin{table}[htbp]
+\centering
+\caption{Effect of screening and charge adjustment at the adopted
+Mars--Phobos scale. Distances are measured from the source midpoint;
+the negative branches follow by reflection.}
+\label{tab:MP-screening}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccc}
+\toprule
+& Coulomb & Screened & Screened\\
+$\kappa$ & 1.52 & 1.52 & 1.60\\
+\midrule
+$d_X$ (m) & 5.181 & 5.192 & 4.875\\
+$d_Y$ (m) & 0.986 & --- & 1.711\\
+Equilibria & 5 & 3 & 5\\
+$C$ spectrally stable & yes & no & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At fixed $\kappa=1.52$, screening moves each longitudinal equilibrium
+outward by only $1.10\,\mathrm{cm}$, but removes the transverse pair
+(Table~\ref{tab:MP-screening}). As $\lambda_D$ decreases, this pair
+contracts towards $C$ and merges with it at
+$\lambda_D\simeq83.94\,\mathrm{m}$, obtained by setting $Y=0$ in
+Eq.~\eqref{eq:MP-screened-branches}. Thus the adopted $45\,\mathrm{m}$
+case has three equilibria instead of five. Neither vertical nor
+non-axial equilibria occur in the three cases shown.
+
+At $45\,\mathrm{m}$, the transverse pair reappears for
+$\kappa>1.553377$. Increasing the charge product by $5.26\%$, to
+$\kappa=1.60$, places it at $d_Y=1.711\,\mathrm{m}$ and restores
+central spectral stability, as checked from the spatial linearisation.
+Its distance remains below the illustrative $2\,\mathrm{m}$ exclusion
+radius. Screening therefore changes both the number and spacing of
+the equilibria; charge adjustment recovers a five-point configuration
+but does not by itself establish clearance or capture.
+
+
+\begingroup\color{black}
+\subsection{Sensitivity to nonspherical gravity}
+\label{sec:MP-shape}
+\subsubsection{Purpose and assumptions}
+The small distance between the electrostatic sources supports a local expansion of the gravitational field. It does not, by itself, justify treating Phobos as a point mass. Errors from a local Taylor expansion and errors from the adopted gravity model are different. This sensitivity study addresses the second issue. Zonal-harmonic extensions of the restricted three-body problem and more detailed studies of the Mars--Phobos environment provide the relevant background \citep{Bury2020,Zamaro2015,Wang2020,Marcus2023}.
+
+We retain circular, coplanar motion and a fixed separation between the primary centres. Mars's symmetry axis is normal to the orbital plane. Phobos rotates synchronously, with its long axis along the line joining the primaries and its shortest axis normal to the plane. Its density is uniform. Orbital eccentricity, physical libration, detailed surface shape and internal density variations are omitted. Both electrodes have prescribed equal charges and remain fixed relative to the rotating frame. Mechanical support and platform control are outside this calculation.
+
+\begin{table}[htbp]
+\centering\color{black}
+\caption{\color{black}Parameters used in the sensitivity calculation.}
+\begin{tabular}{lll}
+\toprule
+Quantity & Symbol & Value\\
+\midrule
+Mass ratio & $\mu=M_P/(M_M+M_P)$ & $1.661030656052\times10^{-8}$\\
+Primary separation & $a$ & $9378$ km\\
+Mars reference radius & $R_M$ & $3396.2$ km\\
+Mars second zonal harmonic & $J_{2M}$ & $0.00196045$\\
+Phobos semiaxes & $(b_1,b_2,b_3)$ & $(13.0,11.4,9.05)$ km\\
+Electrode half-separation & $\ell$ & $12.2435$ m\\
+\bottomrule
+\end{tabular}
+\end{table}
+The Mars parameters are from the NASA fact sheet \citep{NASAMarsFactSheet}. The ellipsoid uses the approximate dimensions quoted in the single-source study \citep{Aslanov2021Splitting}. They define an illustrative body, rather than an estimated set of gravitational coefficients.
+
+\subsubsection{Gravitational model}
+We use positive gravitational potentials, so that gravitational acceleration is $\nabla U$. Let $(X,Y,Z)$ be barycentric rotating coordinates, with Mars at $(-\mu a,0,0)$ and Phobos at $((1-\mu)a,0,0)$. The positive $X$ direction points from Mars to Phobos. The effective gravitational-plus-centrifugal potential is
+\begin{equation}
+ \Omega_g=\frac{n^2}{2}(X^2+Y^2)+U_M+U_P.
+\end{equation}
+For distance $r_M$ from Mars and $\zeta=Z/r_M$,
+\begin{equation}
+ U_M=\frac{GM_M}{r_M}\left[1-J_{2M}\left(\frac{R_M}{r_M}\right)^2P_2(\zeta)\right],
+ \qquad P_2(\zeta)=\frac{3\zeta^2-1}{2}.
+\end{equation}
+Thus oblateness is retained for Mars, while triaxiality is retained for Phobos.
+
+\paragraph{Quadrupolar approximation}
+For body-centred coordinates $\boldsymbol{s}$, the degree-two representation is
+\begin{equation}
+ U=GM\left(\frac{1}{r}+\frac{K_xs_x^2+K_ys_y^2+K_zs_z^2}{r^5}\right).
+\end{equation}
+The dimensional coefficients, in squared-length units, are
+\begin{align}
+ (K_{Mx},K_{My},K_{Mz})&=J_{2M}R_M^2(1/2,1/2,-1),\\
+ K_{Pi}&=\frac{3b_i^2-(b_1^2+b_2^2+b_3^2)}{10}.
+\end{align}
+For the adopted ellipsoid, $(K_{Px},K_{Py},K_{Pz})=(12.61375,0.90175,-13.51550)$ km$^2$. In particular, a purely axisymmetric oblateness model would omit part of Phobos's assumed geometry.
+
+\paragraph{Full homogeneous-ellipsoid field}
+To assess the truncation of the Phobos field, we also use its full exterior ellipsoidal potential \citep{DiFratta2015}:
+\begin{equation}
+ U_P(\boldsymbol{s})=\frac{3GM_P}{4}\int_{\Lambda}^{\infty}
+ \frac{1-\sum_{i=1}^3s_i^2/(b_i^2+u)}{\Delta(u)}\,du,
+ \quad \Delta(u)=\sqrt{\prod_{i=1}^3(b_i^2+u)}.
+\end{equation}
+For an exterior point, the lower limit is the positive solution of
+\begin{equation}
+ \sum_{i=1}^3\frac{s_i^2}{b_i^2+\Lambda}=1.
+\end{equation}
+Define $I_i=\int_\Lambda^\infty [(b_i^2+u)\Delta(u)]^{-1}\,du$ and $v_i=s_i/(b_i^2+\Lambda)$. The derivatives used in the calculation are
+\begin{align}
+ \partial_iU_P&=-\frac{3GM_P}{2}s_iI_i,\\
+ \partial_i\partial_jU_P&=-\frac{3GM_P}{2}\delta_{ij}I_i
+ +\frac{3GM_Pv_iv_j}{\Delta(\Lambda)\sum_kv_k^2}.
+\end{align}
+Here ``full'' means the full field of this homogeneous ellipsoid, not the full physical gravity field of Phobos.
+
+\paragraph{Consistent circular mean motion}
+Let $n_0^2=G(M_M+M_P)/a^3$ be the point-mass value. At quadrupolar order, the adopted circular balance gives
+\begin{equation}
+ \frac{n^2}{n_0^2}=1+\frac{3(K_{Mx}+K_{Px})}{a^2}.
+\end{equation}
+For the full ellipsoid, let $g_{P,x}^{(1)}(a)$ denote its axial acceleration per unit $GM_P$, evaluated at $(a,0,0)$. We use
+\begin{equation}
+ N\equiv\frac{n^2}{n_0^2}=-a^2g_{P,x}^{(1)}(a)+\frac{3K_{Mx}}{a^2}.
+\end{equation}
+This combines the ellipsoid--point-Mars interaction with the Mars-$J_2$--point-Phobos interaction. Mixed interactions between Mars's quadrupole and the extended mass distribution of Phobos are omitted. The combined full-ellipsoid case gives $N=1.000386097814$.
+
+\subsubsection{Reference equilibrium and displacement}
+The gravitational reference point is determined by $\partial_X\Omega_g=0$ on the line of centres. If $d=(1-\mu)a-X_*$ is its distance from Phobos, its dimensionless force equation in the ellipsoidal case is
+\begin{equation}
+ 0=N\left(1-\mu-\frac{d}{a}\right)
+ -(1-\mu)\left[\frac{1}{(1-d/a)^2}+\frac{3K_{Mx}/a^2}{(1-d/a)^4}\right]
+ -\mu a^2g_{P,x}^{(1)}(d).
+\end{equation}
+The sign of the last term accounts for a point on the Mars-facing side of Phobos. We solve this scalar equation by bisection outside the ellipsoid.
+
+\begin{table}[htbp]
+\centering\color{black}\small
+\caption{\color{black}Reference-point displacement. Positive $\Delta d$ means motion away from Phobos, towards Mars.}
+\begin{tabularx}{\linewidth}{Xrr}
+\toprule
+Gravity model & $d$ (km) & $\Delta d$ (m)\\
+\midrule
+Point masses & 16.580821 & 0\\
+Mars $J_2$, point Phobos & 16.577266 & $-3.555$\\
+Point Mars, quadrupolar Phobos & 17.255455 & $674.634$\\
+Mars $J_2$, quadrupolar Phobos & 17.252013 & $671.192$\\
+Point Mars, full ellipsoidal Phobos & 17.372164 & $791.343$\\
+Mars $J_2$, full ellipsoidal Phobos & 17.368792 & $787.971$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+In this model, Phobos's shape dominates the displacement. The combined correction is about 4.75\% of the original distance from Phobos. The full ellipsoid places the reference point about 4.369 km above its assumed long-axis surface. This is an altitude relative to the model ellipsoid, not the local topography.
+
+The combined quadrupolar result differs from the full-ellipsoid result by 116.779 m. This comparison measures truncation within the same assumed shape. It does not bound the uncertainty caused by an unknown density distribution or a more detailed surface model. A first-order displacement estimate, $\delta X=-\delta F(X_0)/F_0'(X_0)$, predicts approximately 757.184 m towards Mars for the combined quadrupolar correction, compared with 671.192 m from its recomputed root. Thus even the root displacement should be recalculated rather than inferred only from a first-order estimate.
+
+\subsubsection{Recentering and central linear stability}
+We place the electrodes at $X_*\pm\ell$ on the source line, with charges $Q$ of the same sign as the particle charge $q$. Equal source contributions cancel at the midpoint. Recentering is essential: if the original electrode positions are retained, their midpoint generally has a nonzero gravitational residual and is not an equilibrium. This sensitivity study studies the recentered configuration only.
+
+Let $\boldsymbol{\xi}=(\boldsymbol{X}-\boldsymbol{X}_*)/\ell$ and $\tau=nt$. Define
+\begin{equation}
+ \kappa=\frac{k_e qQ}{m n^2\ell^3}>0,
+ \qquad h_i=\frac{\partial_i^2\Omega_g(X_*,0,0)}{n^2}.
+\end{equation}
+The reduced electric potential is $-\kappa(1/|\boldsymbol{\xi}-\boldsymbol{e}_x|+1/|\boldsymbol{\xi}+\boldsymbol{e}_x|)$, with central Hessian $\operatorname{diag}(-4\kappa,2\kappa,2\kappa)$. Symmetry makes the gravitational Hessian diagonal on the axis. The linear equations are
+\begin{align}
+ \xi_x''-2\xi_y'&=A\xi_x,& A&=h_x-4\kappa,\\
+ \xi_y''+2\xi_x'&=B\xi_y,& B&=h_y+2\kappa,\\
+ \xi_z''&=D\xi_z,& D&=h_z+2\kappa.
+\end{align}
+Primes denote derivatives in $\tau$. The planar characteristic polynomial is
+\begin{equation}
+ \lambda^4+p\lambda^2+q_0=0,\qquad p=4-A-B,\quad q_0=AB.
+\end{equation}
+The strict interior conditions for imaginary planar eigenvalues and bounded linear motion, together with vertical stability, are
+\begin{equation}
+ D<0,\qquad p>0,\qquad q_0>0,\qquad p^2-4q_0>0.
+\end{equation}
+Boundary values are excluded because zero or repeated eigenvalues need separate analysis. These conditions do not prove nonlinear stability.
+
+\begin{table}[htbp]
+\centering\color{black}\small
+\caption{\color{black}Gravitational-plus-centrifugal curvatures in each model's own $n^2$ units.}
+\begin{tabular}{lrrr}
+\toprule
+Model & $h_x$ & $h_y$ & $h_z$\\
+\midrule
+Point masses & 9.021279 & $-3.010640$ & $-4.010640$\\
+Mars $J_2$ only & 9.023607 & $-3.011415$ & $-4.012192$\\
+Both, quadrupolar Phobos & 9.702174 & $-3.221509$ & $-4.480665$\\
+Both, full ellipsoidal Phobos & 9.969600 & $-3.276592$ & $-4.693008$\\
+\bottomrule
+\end{tabular}
+\end{table}
+All rows satisfy $h_x+h_y+h_z=2$, as expected from Laplace's equation outside the bodies and the centrifugal contribution. Recentring therefore restores force balance, but does not recover the original curvatures.
+
+\begin{table}[htbp]
+\centering\color{black}\small
+\caption{\color{black}Open spatial spectral-stability intervals in $\kappa$, normalized by each model's own mean motion.}
+\begin{tabular}{lll}
+\toprule
+Model & Lower interval & Upper interval\\
+\midrule
+Point masses & $(1.505320,1.560875)$ & none\\
+Mars $J_2$ only & $(1.505707,1.561133)$ & see text\\
+Both, quadrupolar Phobos & $(1.610755,1.635455)$ & $(2.227995,2.240332)$\\
+Both, full ellipsoidal Phobos & $(1.638296,1.652199)$ & $(2.318754,2.346504)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+For Mars $J_2$ alone, a very narrow additional interval is found at $(2.006096061836,2.006096212937)$, with width about $1.51\times10^{-7}$. Its existence in the idealized calculation should not be interpreted as operational robustness. For the combined full-ellipsoid case, the lower interval has width $0.013903$, compared with $1/18\simeq0.055556$ for point masses: its width is reduced by approximately 75\%. The upper interval has width $0.027750$. The original width formula is therefore not universal under changes in gravity.
+
+\paragraph{Comparison at fixed physical charges}
+When the gravity model changes, a fixed numerical value of $\kappa$ does not represent exactly the same physical charge product. Define $\kappa_0=k_e qQ/(m n_0^2\ell^3)$. Then $\kappa_0=N\kappa$. The combined full-ellipsoid intervals in this common normalization are
+\begin{equation}
+ \kappa_0\in(1.638929,1.652837)\ \cup\ (2.319649,2.347410).
+\end{equation}
+At unchanged physical charges corresponding to $\kappa_0=1.52$, the dimensionless eigenvalues are approximately
+\begin{equation}
+ \lambda=\pm0.896922,\quad\pm1.072514\,\mathrm{i},\quad\pm1.286150\,\mathrm{i}.
+\end{equation}
+This case is unstable, although it was centrally stable in the point-mass model. At $\kappa_0=2.1$, they are
+\begin{equation}
+ \lambda=\pm0.475080\pm0.989134\,\mathrm{i},\quad\pm0.703299\,\mathrm{i},
+\end{equation}
+where the first expression denotes the four planar eigenvalues. This case is also unstable. The dimensional growth rates are $n\operatorname{Re}\lambda$. For an illustrative retuning to the midpoint of the lower corrected interval, $\kappa_0\simeq1.645883$, the charge product must increase by about 8.28\% relative to $\kappa_0=1.52$, at fixed mass and separation. This is a parameter adjustment within the ideal electric model, not a charging-system specification.
+
+\subsubsection{Numerical verification and reproducibility}
+The degree-two calculation uses 45-digit decimal arithmetic, bisection, and analytical curvatures. The full-ellipsoid calculation uses NumPy double precision. The substitution $u=\Lambda+r^2(t^{-2}-1)$ maps the exterior integrals to $0<t<1$, where Gauss--Legendre quadrature is applied. Independent 64- and 128-node calculations are compared.
+
+The checks include the spherical limit, the far-field quadrupolar limit, exterior Laplace identity, finite-difference derivatives, root residuals and eigenvalues of the full $6\times6$ linearization. At the off-axis point $(18,2,1)$ km, central differences with step $10^{-3}$ km give relative maximum-component errors of $3.90\times10^{-9}$ for the acceleration and $8.31\times10^{-9}$ for the Hessian. For the combined model, the two quadrature orders differ by approximately $3.45\times10^{-9}$ m in reference-point distance and $5.11\times10^{-12}$ in normalized Hessian entries. The dimensionless force residual is below $10^{-14}$.
+
+These numbers measure internal numerical agreement. They are not physical error bars, and the extra digits retained in the data files are not claims of geophysical accuracy. The scripts and their machine-readable results are supplied as
+\begin{itemize}
+\item \texttt{article/estimate\_nonspherical\_l1.py} and its corresponding JSON file;
+\item \texttt{article/refine\_nonspherical\_l1.py} and its corresponding JSON file.
+\end{itemize}
+The second script imports the first. Running each script regenerates its JSON output and executes its numerical assertions. The first uses the Python standard library; the second additionally requires NumPy.
+
+\subsubsection{Implications and limitations}
+The calculations support three conclusions. First, a metre-scale correction cannot be assumed for Phobos's nonsphericity: the chosen ellipsoid gives a displacement of several hundred metres. Second, the central equilibrium must be recentered and its curvatures recalculated. Third, stable central intervals survive in the refined idealization, but the point-mass thresholds do not predict them quantitatively.
+
+The calculation does not establish nonlinear confinement, global transport routes, or persistence of all secondary branches of the original model. It does not include screening, finite electrode shape, conductor coupling, source motion, structural flexibility or charge regulation. A more realistic gravity study would require a measured harmonic or shape-based gravity model, uncertainty in density and orientation, and orbital eccentricity and libration. Such time dependence can replace a fixed equilibrium by a reference trajectory and requires a different stability calculation.
+
+The present sensitivity study therefore extends the numerical example while preserving the scope of the analytical results: the original branch formulas apply to their stated idealized model, and the new intervals apply to the recentered configuration under the gravity assumptions specified here.
+
+
+\endgroup
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Physical interpretation}
+
+The unscreened model separates source geometry from the local gravitational
+curvature. It provides explicit equilibrium branches and stability
+thresholds. The planar picture does not describe all spatial effects:
+$X^\pm$ have an unstable vertical mode, and $Z^\pm$ exist above
+$\kappa=c/2$. Even in the lower stability window, a purely imaginary
+spectrum does not prove nonlinear confinement. Resonances and finite
+excursions require further analysis.
+
+The sources have fixed charges and prescribed positions in the rotating
+frame. The sample is a test particle. Spacecraft recoil, attitude motion
+and station-keeping are omitted. The screening calculation in
+Section~\ref{sec:MP-screening} shows that the transverse pair can
+disappear even when the longitudinal displacement is small. Its adopted
+screening length still requires calibration to the local plasma
+conditions. These effects limit the physical interpretation of the
+numerical example.
+
+Finite conductors require a geometry-dependent capacitance model;
+fixed voltage is not equivalent to fixed charge. The Multi-Sphere Method
+provides one possible extension \citep{StevensonSchaub2013}. The isolated
+sphere values in Section~\ref{sec:mars-phobos} only give a dimensional
+scale. They do not establish voltage, power or operational requirements.
+
+\subsection{A small charge asymmetry}
+
+The symmetric model fixes $C$ at the midpoint of the sources. To move
+this equilibrium, let $\kappa_\pm=\kappa\pm\delta$, with $|\delta|$ small.
+The longitudinal equilibrium equation near the origin is
+\[
+0=-2\delta+(1+2c-4\kappa)\Delta X+O(\delta^2).
+\]
+Provided $1+2c-4\kappa\ne0$,
+\begin{equation}
+\Delta X=\frac{2\delta}{1+2c-4\kappa}+O(\delta^2).
+\label{eq:asymmetric-displacement}
+\end{equation}
+This gives a local displacement mechanism. Near the longitudinal
+bifurcation, nonlinear continuation is needed. Any displaced equilibrium
+must also be checked against the spacecraft exclusion geometry.
+
+\subsection{Transport and capture}
+
+The Jacobi integral is conserved and the Hamiltonian flow preserves
+phase volume. The frozen field therefore cannot produce an
+asymptotically stable equilibrium with an open basin. Stable manifolds
+allow asymptotic approach from lower-dimensional sets, but this does
+not imply capture of an open set of initial conditions.
+
+A prescribed time-dependent potential can change energy while still
+preserving phase volume. Such modulation may support insertion into a
+selected state or orbit. Asymptotic settling requires a dissipative or
+closed-loop mechanism that produces contraction. Global manifold
+connections, collision clearance and controlled insertion remain
+separate problems.
+
+\rev{Spatial invariant-manifold methods provide a basis for approach and
+departure studies \citep{Gomez2001}. A possible strategy is natural
+approach followed by active insertion and retention near a selected
+equilibrium or orbit. An energetically allowed opening alone does not
+prove a useful trajectory connection. Global paths, clearance, actuator
+authority and controller performance must be established for this
+electric field and platform geometry.}
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+A symmetric pair of repulsive electrostatic sources changes the local
+equilibrium structure near a collinear libration point. The unscreened model has
+explicit longitudinal, transverse and vertical branches. Their
+bifurcations give the sequence $3\to5\to7\to5$ as the charge strength
+increases.
+
+\rev{Within the original unscreened point-mass local model, the central
+equilibrium has an open spatial spectral-stability window of width $1/18$.}
+Its upper boundary is a non-semisimple frequency
+collision. A possible Hamiltonian--Hopf bifurcation requires further
+nonlinear analysis. All secondary equilibria are spatially unstable:
+$Y^\pm$ have one real pair, $X^\pm$ have two, and $Z^\pm$ have a
+complex quartet or two real pairs.
+
+The Mars--Phobos example shows the trade-off between spatial spectral
+stability and transverse separation. At the adopted screening length,
+the nominal transverse pair disappears; a modest increase in the charge
+product restores a five-point configuration and central spectral stability.
+A corrected Lyapunov orbit in the unscreened model
+supports the local periodic dynamics. Comparisons with the full CR3BP
+gravitational potential show small changes in the secondary equilibrium
+positions at the adopted scale. The central linear spectrum is unchanged
+by higher-order gravitational terms for the same symmetric, prescribed sources.
+The results do not establish
+long-term confinement or capture. Further work should address the
+resonant dynamics, orbit continuation in the full gravitational field, finite conductors
+and a physically constrained insertion mechanism.
+
+\rev{The nonspherical-gravity calculation moves the reference point about
+788 m towards Mars for a homogeneous ellipsoidal Phobos with Mars's $J_2$.
+Recentering the electrodes preserves central force balance, but changes
+the curvatures and stability intervals. The original charges must be
+reassessed. The point-mass analytical results remain valid within their
+assumptions; the new intervals are conditional on the stated shape model.
+Screening and nonspherical gravity were studied separately, and their
+combined effect remains to be calculated. Neither study establishes
+nonlinear confinement or operational superiority over direct control.}
+
+\bibliography{references}
+
+\section*{Statements and Declarations}
+\subsection*{Funding}
+The authors received no financial support for the research, authorship or publication of this article.
+
+\subsection*{Competing Interests}
+
+The authors have no relevant financial or non-financial interests to disclose.
+
+\subsection*{Data Availability}
+
+No external datasets were used in this study. The numerical data supporting
+the findings of this study are available from the corresponding author upon
+reasonable request.
+
+\end{document}
+
+

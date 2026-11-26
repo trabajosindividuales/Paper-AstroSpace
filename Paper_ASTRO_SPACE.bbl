@@ -1,0 +1,140 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Aliasi et~al.(2011)Aliasi, Mengali, and Quarta}]{AliasiEtAl2011}
+Aliasi G, Mengali G, Quarta AA (2011) Artificial equilibrium points for a
+  generalized sail in the circular restricted three-body problem. Celestial
+  Mechanics and Dynamical Astronomy 110(4):343--368.
+  \doi{10.1007/s10569-011-9366-y}
+
+\bibitem[{Andert et~al.(2010)Andert, Rosenblatt, P{\"a}tzold, H{\"a}usler,
+  Dehant, Tyler, and Marty}]{AndertEtAl2010}
+Andert TP, Rosenblatt P, P{\"a}tzold M, et~al (2010) Precise mass determination
+  and the nature of {Phobos}. Geophysical Research Letters 37(9):L09202.
+  \doi{10.1029/2009GL041829}
+
+\bibitem[{Aslanov and Schaub(2019)}]{AslanovSchaub2019}
+Aslanov V, Schaub H (2019) Detumbling attitude control analysis considering an
+  electrostatic pusher configuration. Journal of Guidance, Control, and
+  Dynamics 42(4):900--909. \doi{10.2514/1.G003966}
+
+\bibitem[{Aslanov(2021{\natexlab{a}})}]{Aslanov2021Phobos}
+Aslanov VS (2021{\natexlab{a}}) Prospects of {Phobos} sample return mission
+  using electrostatic container. Journal of Spacecraft and Rockets
+  58(6):1799--1805. \doi{10.2514/1.A34984}
+
+\bibitem[{Aslanov(2021{\natexlab{b}})}]{Aslanov2021Splitting}
+Aslanov VS (2021{\natexlab{b}}) A splitting of collinear libration points in
+  circular restricted three-body problem by an artificial electrostatic field.
+  Nonlinear Dynamics 103:2451--2460. \doi{10.1007/s11071-021-06226-4}
+
+\bibitem[{Bombardelli and Pel{\'a}ez(2011)}]{BombardelliPelaez2011}
+Bombardelli C, Pel{\'a}ez J (2011) On the stability of artificial equilibrium
+  points in the circular restricted three-body problem. Celestial Mechanics and
+  Dynamical Astronomy 109(1):13--26. \doi{10.1007/s10569-010-9317-z}
+
+\bibitem[{Bury and McMahon(2020)}]{Bury2020}
+Bury L, McMahon J (2020) \rev{The effect of zonal harmonics on dynamical
+  structures in the circular restricted three-body problem near the secondary
+  body}. Celestial Mechanics and Dynamical Astronomy 132:45.
+  \doi{10.1007/s10569-020-09983-3}
+
+\bibitem[{Conley(1968)}]{Conley1968}
+Conley CC (1968) Low energy transit orbits in the restricted three-body
+  problems. SIAM Journal on Applied Mathematics 16(4):732--746.
+  \doi{10.1137/0116060}
+
+\bibitem[{Di~Fratta(2015)}]{DiFratta2015}
+Di~Fratta G (2015) \rev{The Newtonian potential and the demagnetizing factors
+  of the general ellipsoid}. Preprint, arXiv:1505.04970,
+  \urlprefix\url{https://arxiv.org/abs/1505.04970}
+
+\bibitem[{Fitzpatrick(n.d.)}]{FitzpatrickLarmor}
+Fitzpatrick R (n.d.) \rev{Classical Electromagnetism: Larmor Formula}.
+  University of Texas at Austin,
+  \urlprefix\url{https://farside.ph.utexas.edu/teaching/jk1/Electromagnetism/node156.html}
+
+\bibitem[{G{\'o}mez et~al.(2001)G{\'o}mez, Koon, Lo, Marsden, Masdemont, and
+  Ross}]{Gomez2001}
+G{\'o}mez G, Koon WS, Lo MW, et~al (2001) \rev{Invariant Manifolds, the Spatial
+  Three-Body Problem and Space Mission Design}. AAS/AIAA Astrodynamics
+  Specialist Conference, Quebec City, Canada,
+  \urlprefix\url{https://ross.aoe.vt.edu/papers/spatial_tour_2001_abs.html}
+
+\bibitem[{Konopliv et~al.(2006)Konopliv, Yoder, Standish, Yuan, and
+  Sjogren}]{KonoplivEtAl2006}
+Konopliv AS, Yoder CF, Standish EM, et~al (2006) A global solution for the
+  {Mars} static and seasonal gravity, {Mars} orientation, {Phobos} and {Deimos}
+  masses, and {Mars} ephemeris. Icarus 182:23--50.
+  \doi{10.1016/j.icarus.2005.12.025}
+
+\bibitem[{Koon et~al.(2001)Koon, Lo, Marsden, and Ross}]{KoonEtAl2001}
+Koon WS, Lo MW, Marsden JE, et~al (2001) Low energy transfer to the moon.
+  Celestial Mechanics and Dynamical Astronomy 81(1--2):63--73.
+  \doi{10.1023/A:1013359120468}
+
+\bibitem[{Luquette and Sanner(2001)}]{Luquette2001}
+Luquette RJ, Sanner RM (2001) \rev{A Non-Linear Approach to Spacecraft
+  Trajectory Control in the Vicinity of a Libration Point}. 2001 Flight
+  Mechanics Symposium,
+  \urlprefix\url{https://ntrs.nasa.gov/citations/20010084960}, nASA Technical
+  Reports Server, document 20010084960
+
+\bibitem[{Marcus and Gurfil(2023)}]{Marcus2023}
+Marcus G, Gurfil P (2023) \rev{Mars-Phobos/Deimos libration points revisited}.
+  Advances in Space Research 71:3234--3248. \doi{10.1016/j.asr.2022.11.058}
+
+\bibitem[{McInnes et~al.(1994)McInnes, McDonald, Simmons, and
+  MacDonald}]{McInnesEtAl1994}
+McInnes CR, McDonald AJC, Simmons JFL, et~al (1994) Solar sail parking in
+  restricted three-body systems. Journal of Guidance, Control, and Dynamics
+  17(2):399--406. \doi{10.2514/3.21211}
+
+\bibitem[{{NASA Goddard Space Flight Center}(n.d.)}]{NASAMarsFactSheet}
+{NASA Goddard Space Flight Center} (n.d.) Mars fact sheet.
+  \url{https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html}, accessed
+  22 September 2026; Phobos semimajor axis: 9378 km
+
+\bibitem[{Richardson(1980)}]{Richardson1980}
+Richardson DL (1980) Analytic construction of periodic orbits about the
+  collinear points. Celestial Mechanics 22(3):241--253.
+  \doi{10.1007/BF01229511}
+
+\bibitem[{Schaub et~al.(2004)Schaub, Parker, and King}]{SchaubEtAl2004}
+Schaub H, Parker GG, King LB (2004) Challenges and prospects of coulomb
+  spacecraft formation control. The Journal of the Astronautical Sciences
+  52(1--2):169--193. \doi{10.1007/BF03546427}
+
+\bibitem[{Seubert et~al.(2014)Seubert, Stiles, and
+  Schaub}]{SeubertStilesSchaub2014}
+Seubert CR, Stiles LA, Schaub H (2014) Effective {Coulomb} force modeling for
+  spacecraft in earth orbit plasmas. Advances in Space Research 54:209--220.
+  \doi{10.1016/j.asr.2014.04.005}
+
+\bibitem[{Shibata et~al.(2020)Shibata, Bennett, and Schaub}]{Shibata2020}
+Shibata T, Bennett T, Schaub H (2020) \rev{Prospects of a Hybrid
+  Magnetic/Electrostatic Sample Container Retriever}. Journal of Spacecraft and
+  Rockets 57(3):434--445. \doi{10.2514/1.A34509}
+
+\bibitem[{Stevenson and Schaub(2013)}]{StevensonSchaub2013}
+Stevenson D, Schaub H (2013) Multi-sphere method for modeling spacecraft
+  electrostatic forces and torques. Advances in Space Research 51(1):10--20.
+  \doi{10.1016/j.asr.2012.08.014}
+
+\bibitem[{Wang and Wu(2020)}]{Wang2020}
+Wang Y, Wu X (2020) \rev{Analysis of Phobos' dynamical environment considering
+  effects of ephemerides and physical libration}. Monthly Notices of the Royal
+  Astronomical Society 497:416--434. \doi{10.1093/mnras/staa1948}
+
+\bibitem[{Zamaro and Biggs(2015)}]{Zamaro2015}
+Zamaro M, Biggs JD (2015) \rev{Natural motion around the Martian moon Phobos:
+  The dynamical substitutes of the libration point orbits in an elliptical
+  three-body problem with gravity harmonics}. Celestial Mechanics and Dynamical
+  Astronomy 122:263--302. \doi{10.1007/s10569-015-9619-2}
+
+\end{thebibliography}

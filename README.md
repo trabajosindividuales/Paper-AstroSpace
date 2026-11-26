@@ -13,3 +13,11 @@ python -B article/refine_nonspherical_l1.py
 ~~~
 
 Each script regenerates its JSON output and runs the numerical assertions. The refinement imports the estimate and requires NumPy.
+
+## Manuscript
+
+The [clean final revision (PDF)](Paper_ASTRO_SPACE.pdf) and its [LaTeX source](Paper_ASTRO_SPACE.tex) are included with the bibliography, figures and journal template. Build from the repository root with:
+
+~~~
+latexmk -pdf -interaction=nonstopmode -halt-on-error Paper_ASTRO_SPACE.tex
+~~~
