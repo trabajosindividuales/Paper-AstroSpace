@@ -1,0 +1,150 @@
+{
+  "description": "Preliminary degree-two sensitivity; standard-library Python only.\n\nCircular, coplanar, principal axes aligned with the rotating frame.\nMars: J2=0.00196045, R=3396.2 km (NASA Mars Fact Sheet).\nPhobos: homogeneous ellipsoid, full axes 26,22.8,18.1 km, as quoted\nin Aslanov (2021), doi:10.1007/s11071-021-06226-4.\nThis is a shape-based approximation, NOT a measured gravity solution.\nHigher degrees, libration, eccentricity, plasma and electrode flexibility\nare omitted. Electrodes are recentered on each corrected equilibrium.\nThe mean motion includes first-order mutual quadrupole terms; interactions\nbetween quadrupoles are omitted consistently with the degree-two estimate.\n",
+  "mass_ratio": 1.661030656052e-08,
+  "separation_km": 9378.0,
+  "electrode_half_separation_m": 12.2435,
+  "baseline_c": 4.010639624075103,
+  "sources": [
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "https://doi.org/10.1007/s11071-021-06226-4"
+  ],
+  "checks": "root residual, finite-difference force derivative and all three potential curvatures, Laplace trace, classical stability window",
+  "cases": [
+    {
+      "model": "point_masses",
+      "phobos_distance_km": 16.58082101383194,
+      "shift_toward_phobos_m": 0.0,
+      "first_order_shift_m": -2.873294494826219e-38,
+      "first_order_error_m": -2.873294494826219e-38,
+      "n_squared_ratio": 1.0,
+      "normalized_gravity_hessian": [
+        9.021279248150206,
+        -3.010639624075103,
+        -4.010639624075103
+      ],
+      "central_spatial_stability_kappa": [
+        [
+          1.5053198120375515,
+          1.560875367593107
+        ]
+      ],
+      "fixed_charge_cases": [
+        {
+          "kappa_point_model": 1.52,
+          "kappa_corrected": 1.52,
+          "stable": true
+        },
+        {
+          "kappa_point_model": 2.1,
+          "kappa_corrected": 2.1,
+          "stable": false
+        }
+      ]
+    },
+    {
+      "model": "Mars_J2",
+      "phobos_distance_km": 16.57726574100707,
+      "shift_toward_phobos_m": 3.5552728248709253,
+      "first_order_shift_m": 3.5567998230737996,
+      "first_order_error_m": 0.0015269982028745198,
+      "n_squared_ratio": 1.0003856675402092,
+      "normalized_gravity_hessian": [
+        9.023606963034023,
+        -3.011414537159034,
+        -4.01219242587499
+      ],
+      "central_spatial_stability_kappa": [
+        [
+          1.505707268579517,
+          1.5611333271172012
+        ],
+        [
+          2.00609606183604,
+          2.006096212937495
+        ]
+      ],
+      "fixed_charge_cases": [
+        {
+          "kappa_point_model": 1.52,
+          "kappa_corrected": 1.5194140113356887,
+          "stable": true
+        },
+        {
+          "kappa_point_model": 2.1,
+          "kappa_corrected": 2.099190410397991,
+          "stable": false
+        }
+      ]
+    },
+    {
+      "model": "Phobos_quadrupole",
+      "phobos_distance_km": 17.255454745015246,
+      "shift_toward_phobos_m": -674.6337311833039,
+      "first_order_shift_m": -760.7404840617625,
+      "first_order_error_m": -86.10675287845852,
+      "n_squared_ratio": 1.000000430273914,
+      "normalized_gravity_hessian": [
+        9.699430623885554,
+        -3.220605713511366,
+        -4.478824910374189
+      ],
+      "central_spatial_stability_kappa": [
+        [
+          1.610302856755683,
+          1.6350810008356615
+        ],
+        [
+          2.227153333852201,
+          2.2394124551870944
+        ]
+      ],
+      "fixed_charge_cases": [
+        {
+          "kappa_point_model": 1.52,
+          "kappa_corrected": 1.5199993459839323,
+          "stable": false
+        },
+        {
+          "kappa_point_model": 2.1,
+          "kappa_corrected": 2.0999990964251696,
+          "stable": false
+        }
+      ]
+    },
+    {
+      "model": "both",
+      "phobos_distance_km": 17.25201302461722,
+      "shift_toward_phobos_m": -671.192010785278,
+      "first_order_shift_m": -757.1836842386887,
+      "first_order_error_m": -85.99167345341064,
+      "n_squared_ratio": 1.0003860978141232,
+      "normalized_gravity_hessian": [
+        9.702174125923023,
+        -3.2215093678548823,
+        -4.480664758068141
+      ],
+      "central_spatial_stability_kappa": [
+        [
+          1.6107546839274411,
+          1.6354546988439445
+        ],
+        [
+          2.2279953546375793,
+          2.2403323790340703
+        ]
+      ],
+      "fixed_charge_cases": [
+        {
+          "kappa_point_model": 1.52,
+          "kappa_corrected": 1.5194133578237947,
+          "stable": false
+        },
+        {
+          "kappa_point_model": 2.1,
+          "kappa_corrected": 2.0991895075197164,
+          "stable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "description": "Exact homogeneous-ellipsoid gravity sensitivity for Mars-Phobos L1.\n\nExtends estimate_nonspherical_l1.py; uses NumPy, no SciPy.\nPositive gravitational potential convention, acceleration = grad(U).\nEllipsoid formula: U=3 GM/4 integral_lambda^infinity\n(1-sum(x_i^2/(a_i^2+u)))/sqrt(prod(a_i^2+u)) du.\nSource: https://arxiv.org/abs/1505.04970 (Di Fratta, 2016).\nSources for constants and baseline assumptions are in the preceding script.\n\nThe ellipsoid is homogeneous, synchronous, with its long axis toward Mars.\nMars retains only J2; orbital eccentricity and physical libration are omitted.\nThe mean motion includes exact ellipsoid--point-Mars interaction plus the\nMars-J2--point-Phobos correction. Mixed extended-body/J2 terms are omitted.\nElectrodes are prescribed and recentered on each gravitational equilibrium.\nThis is a converged calculation within a shape model, not measured Phobos\ngravity, a mission validation, or a bound on total physical error.\n",
+  "validation": {
+    "off_axis_gradient_relative_error": 3.900694208437305e-09,
+    "off_axis_hessian_relative_error": 8.310567046313318e-09,
+    "spherical_limit": "passed",
+    "laplace_trace": -2.927345865710862e-18,
+    "far_field_quadrupole_relative_errors": [
+      1.8317194960893835e-05,
+      1.1432850023600592e-06
+    ]
+  },
+  "baseline_distance_km": 16.58082101383194,
+  "quadrupole_both_distance_km": 17.25201302461722,
+  "cases": {
+    "Phobos_exact": {
+      "phobos_distance_km": 17.372163798246454,
+      "n_squared_ratio": 1.0000004302741536,
+      "normalized_gravity_hessian": [
+        9.966563296723205,
+        -3.2756312393108047,
+        -4.690932057412453
+      ],
+      "central_spatial_stability_kappa": [
+        [
+          1.6378156196554023,
+          1.6517805273344202
+        ],
+        [
+          2.3178398735658052,
+          2.3454660287062263
+        ]
+      ],
+      "windows_in_baseline_charge_parameter": [
+        [
+          1.6378163243651318,
+          1.6517812380528885
+        ],
+        [
+          2.317840870872395,
+          2.3454670378996365
+        ]
+      ],
+      "fixed_charge_spectra": {
+        "1.52": [
+          [
+            -0.8934356969567222,
+            0.0
+          ],
+          [
+            0.8934356969567219,
+            0.0
+          ],
+          [
+            -2.220446049250313e-16,
+            1.0711180976677028
+          ],
+          [
+            -2.220446049250313e-16,
+            -1.0711180976677028
+          ],
+          [
+            0.0,
+            1.2848865185086646
+          ],
+          [
+            0.0,
+            -1.2848865185086646
+          ]
+        ],
+        "2.1": [
+          [
+            -0.47372460580146225,
+            0.989418046055467
+          ],
+          [
+            -0.47372460580146225,
+            -0.989418046055467
+          ],
+          [
+            0.47372460580146275,
+            0.9894180460554677
+          ],
+          [
+            0.47372460580146275,
+            -0.9894180460554677
+          ],
+          [
+            0.0,
+            0.7006667285972125
+          ],
+          [
+            0.0,
+            -0.7006667285972125
+          ]
+        ]
+      },
+      "force_residual": 8.673617379884035e-19,
+      "quadrature_distance_difference_m": 3.787192781601334e-09,
+      "quadrature_hessian_max_difference": 5.5919713304319885e-12,
+      "shift_away_from_phobos_m": 791.342784414514
+    },
+    "Mars_J2_Phobos_exact": {
+      "phobos_distance_km": 17.36879161492471,
+      "n_squared_ratio": 1.0003860978143628,
+      "normalized_gravity_hessian": [
+        9.96960006026393,
+        -3.2765919223669866,
+        -4.693008137896993
+      ],
+      "central_spatial_stability_kappa": [
+        [
+          1.6382959611834933,
+          1.6521987686715511
+        ],
+        [
+          2.3187541144276436,
+          2.3465040689484966
+        ]
+      ],
+      "windows_in_baseline_charge_parameter": [
+        [
+          1.6389285036733856,
+          1.6528366790050282
+        ],
+        [
+          2.319649380323269,
+          2.3474100490409113
+        ]
+      ],
+      "fixed_charge_spectra": {
+        "1.52": [
+          [
+            0.8969216157393237,
+            0.0
+          ],
+          [
+            -0.8969216157393238,
+            0.0
+          ],
+          [
+            0.0,
+            1.0725143181003962
+          ],
+          [
+            0.0,
+            -1.0725143181003962
+          ],
+          [
+            0.0,
+            1.286149844399995
+          ],
+          [
+            0.0,
+            -1.286149844399995
+          ]
+        ],
+        "2.1": [
+          [
+            -0.47507975781511613,
+            0.9891340732460945
+          ],
+          [
+            -0.47507975781511613,
+            -0.9891340732460945
+          ],
+          [
+            0.47507975781511685,
+            0.9891340732460958
+          ],
+          [
+            0.47507975781511685,
+            -0.9891340732460958
+          ],
+          [
+            0.0,
+            0.7032987436776535
+          ],
+          [
+            0.0,
+            -0.7032987436776535
+          ]
+        ]
+      },
+      "force_residual": -9.194034422677078e-17,
+      "quadrature_distance_difference_m": 3.453237695794087e-09,
+      "quadrature_hessian_max_difference": 5.10702591327572e-12,
+      "shift_away_from_phobos_m": 787.9706010927698,
+      "distance_difference_from_quadrupole_m": 116.77859030749005
+    }
+  }
+}
